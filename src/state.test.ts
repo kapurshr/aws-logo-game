@@ -22,8 +22,14 @@ describe('applyAnswer', () => {
   it('awards point to steal team on correct steal', () => {
     const state = createInitialState();
     // round 1 = team A active, so steal team = B
-    const next = applyAnswer(state, 'A', false, true);
+    const next = applyAnswer(state, 'A', true, true);
     expect(next.teamB.score).toBe(1);
+  });
+  it('awards no point on incorrect steal', () => {
+    const state = createInitialState();
+    const next = applyAnswer(state, 'A', false, true);
+    expect(next.teamA.score).toBe(0);
+    expect(next.teamB.score).toBe(0);
   });
   it('awards no point on pass', () => {
     const state = createInitialState();

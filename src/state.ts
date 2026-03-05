@@ -77,8 +77,8 @@ export function applyAnswer(
   const scoringTeam = isSteal ? stealTeam : activeTeam;
 
   const newState = { ...state };
-  // Award point if: non-steal with correct answer, OR steal attempt with an answer given
-  const shouldAward = answer !== null && (isSteal || correct);
+  // Award point only when the answer is correct (isSteal determines which team scores)
+  const shouldAward = answer !== null && correct;
   if (shouldAward) {
     if (scoringTeam === 'A') {
       newState.teamA = { ...state.teamA, score: state.teamA.score + 1 };
