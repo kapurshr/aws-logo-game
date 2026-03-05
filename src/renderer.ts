@@ -58,7 +58,6 @@ export function renderConferring(state: GameState) {
   const teamColor = active === 'A' ? chalk.blue : chalk.red;
   console.log(chalk.bold('  Teams are conferring...'));
   console.log(chalk.gray(`  ${teamColor(teamName)} answers first this round.\n`));
-  console.log('  Press ENTER when ready for the answer...\n');
 }
 
 export function renderTimer(secondsLeft: number) {

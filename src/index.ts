@@ -54,19 +54,20 @@ function isCorrect(state: GameState, choice: string): boolean {
 async function playRound(state: GameState): Promise<GameState> {
   let s = { ...state };
 
-  // Conferring phase — show logo, wait for host to be ready
+  // Conferring phase — show logo (no options), run timer while teams confer
+  // Timer runs here with NO readline active, avoiding any stdout conflict
   s.phase = 'conferring';
   saveState(s);
   renderConferring(s);
-  await prompt('');
-
-  // Show options + run timer concurrently
-  s.phase = 'awaiting-answer';
-  saveState(s);
-  renderAwaitingAnswer(s);
   await runTimer(30);
 
-  // Re-render awaiting-answer screen after timer ends (timer overwrites last line)
+  // Timer done — wait for host to reveal options
+  console.log('\n  ' + chalk.gray('Time! Press ENTER to reveal options...'));
+  await prompt('');
+
+  // Show options, get answer — no timer running, clean input
+  s.phase = 'awaiting-answer';
+  saveState(s);
   renderAwaitingAnswer(s);
 
   // Active team's answer
